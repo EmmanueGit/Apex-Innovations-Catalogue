@@ -541,6 +541,64 @@ h1,h2,h3{letter-spacing:-.02em}
   .brand-card .prod-label{font-size:6pt !important}
   .brand-card .products{margin-bottom:4mm}
 }
+/* ---- Print: repeat category title on extra pages, fill the page for small categories, fuller About page ---- */
+.cont-head{display:none}
+@media print{
+  .cont-head{display:flex !important;align-items:baseline;gap:4mm;grid-column:1/-1;break-before:page;page-break-before:always;break-after:avoid;
+    margin:0 -6.3mm 1mm;padding:9mm 6.3mm 6mm;background:linear-gradient(120deg,var(--a2),var(--ink,#101114) 75%);border-top:.9mm solid var(--a);color:#fff;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .cont-head .ch-title{font:800 17pt/1.1 var(--font);letter-spacing:-.01em}
+  .cont-head .ch-sub{font:700 7pt var(--mono);letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+
+  /* Categories with 1-3 brands: use the whole page */
+  .category[data-count="1"] .brand-grid,.category[data-count="2"] .brand-grid,.category[data-count="3"] .brand-grid{
+    grid-template-columns:1fr !important;grid-auto-rows:1fr;height:226mm;gap:6mm !important}
+  .category[data-count="1"] .brand-card,.category[data-count="2"] .brand-card,.category[data-count="3"] .brand-card{height:100%;overflow:hidden}
+  .category[data-count="2"] .brand-card,.category[data-count="3"] .brand-card{
+    display:grid !important;grid-template-columns:41% 1fr;grid-template-rows:auto auto auto 1fr;column-gap:0;row-gap:0;align-content:stretch}
+  .category[data-count="2"] .brand-card>*,.category[data-count="3"] .brand-card>*{grid-column:1}
+  .category[data-count="2"] .brand-card>.overview,.category[data-count="3"] .brand-card>.overview{
+    grid-column:2;grid-row:1 / span 4;margin:6mm 6mm 6mm 2mm !important;aspect-ratio:auto !important;align-self:stretch}
+  .category[data-count="2"] .brand-card>.prod-label,.category[data-count="2"] .brand-card>.products,
+  .category[data-count="3"] .brand-card>.prod-label,.category[data-count="3"] .brand-card>.products{grid-column:1 / -1}
+  .category[data-count="2"] .brand-media{height:30mm !important}
+  .category[data-count="3"] .brand-media{height:20mm !important}
+  .category[data-count="2"] .brand-top h3{font-size:17pt !important}
+  .category[data-count="3"] .brand-top h3{font-size:14pt !important}
+  .category[data-count="2"] .brand-tagline{font-size:8.5pt !important}
+  .category[data-count="3"] .brand-tagline{font-size:7.5pt !important}
+  .category[data-count="2"] .brand-desc{font-size:10pt !important;line-height:1.5 !important}
+  .category[data-count="3"] .brand-desc{font-size:8.4pt !important;line-height:1.45 !important}
+  .category[data-count="1"] .brand-card{display:flex !important;flex-direction:column}
+  .category[data-count="1"] .brand-media{height:44mm !important}
+  .category[data-count="1"] .brand-top h3{font-size:22pt !important}
+  .category[data-count="1"] .brand-tagline{font-size:10pt !important}
+  .category[data-count="1"] .brand-desc{font-size:11.5pt !important;line-height:1.55 !important}
+  .category[data-count="1"] .brand-card>.overview{flex:1;min-height:0;aspect-ratio:auto !important;margin:4mm 8mm 8mm !important}
+
+  /* About page: image on top, heading + text, commitments, then the three cards at the foot */
+  #about{padding:7mm 0 !important}
+  #about .wrap{display:flex !important;flex-direction:column;min-height:274mm;justify-content:space-between;gap:5mm}
+  .about-head{display:flex !important;flex-direction:column !important;gap:7mm !important;margin-bottom:0 !important}
+  .about-head>.about-visual{order:-1 !important}
+  .about-head>div:first-child{order:0 !important}
+  .about-visual{min-height:76mm !important;height:76mm;border-radius:5mm !important}
+  .about-eyebrow{font-size:7.5pt !important;margin-bottom:3mm !important}
+  .about-head h2{font-size:32pt !important}
+  .about-head .lede{font-size:11.5pt !important;line-height:1.55 !important;max-width:none !important;margin-top:4mm !important}
+  .about-strip{margin-bottom:0 !important}
+  .about-pillar{padding:4.5mm 5mm !important;gap:3mm !important}
+  .about-pillar .ap-ic{width:12mm !important;height:12mm !important}
+  .about-pillar .ap-ic svg{width:6.5mm !important;height:6.5mm !important}
+  .about-pillar .ap-txt h4{font-size:10pt !important}
+  .about-pillar .ap-txt p{font-size:8pt !important}
+  .about-grid-cards{gap:5mm !important}
+  .about-card{padding:6mm !important}
+  .about-card .ac-badge{width:12mm !important;height:12mm !important}
+  .about-card .ac-badge svg{width:6.5mm !important;height:6.5mm !important}
+  .about-card h3{font-size:12.5pt !important}
+  .about-card p{font-size:9.3pt !important;line-height:1.55 !important}
+}
 /* ---- Print filler: faded circuit-board pattern behind category pages ---- */
 .print-bg{display:none}
 @media print{
@@ -1796,6 +1854,23 @@ h1,h2,h3{letter-spacing:-.02em}
     printBg: ""
   };
   if (IMAGES.printBg) document.querySelector(".print-bg").style.setProperty("--print-photo", "url('" + IMAGES.printBg + "')");
+
+  // Print helpers: remember how many brands a category has, and repeat the category title
+  // at the top of every extra printed page (hidden on screen, 4 brands per page).
+  categories.forEach(function (c) {
+    var grid = c.querySelector(".brand-grid");
+    if (!grid) return;
+    var cards = Array.prototype.filter.call(grid.children, function (el) { return el.classList.contains("brand-card"); });
+    c.dataset.count = cards.length;
+    var h2 = c.querySelector("h2");
+    for (var i = 4; i < cards.length; i += 4) {
+      var ch = document.createElement("div");
+      ch.className = "cont-head"; ch.setAttribute("aria-hidden", "true");
+      ch.innerHTML = '<span class="ch-title"></span><span class="ch-sub">continued</span>';
+      ch.firstChild.textContent = h2 ? h2.textContent : "";
+      grid.insertBefore(ch, cards[i]);
+    }
+  });
 
   // One overview picture per brand (replaces the product tiles once it has loaded).
   document.querySelectorAll(".brand-card").forEach(function (card) {
