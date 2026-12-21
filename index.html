@@ -542,15 +542,8 @@ h1,h2,h3{letter-spacing:-.02em}
   .brand-card .products{margin-bottom:4mm}
 }
 /* ---- Print: repeat category title on extra pages, fill the page for small categories, fuller About page ---- */
-.cont-head{display:none}
 @media print{
-  .cont-head{display:flex !important;align-items:baseline;gap:4mm;grid-column:1/-1;break-before:page;page-break-before:always;break-after:avoid;
-    margin:0 -6.3mm 1mm;padding:9mm 6.3mm 6mm;background:linear-gradient(120deg,var(--a2),var(--ink,#101114) 75%);border-top:.9mm solid var(--a);color:#fff;
-    -webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .cont-head .ch-title{font:800 17pt/1.1 var(--font);letter-spacing:-.01em}
-  .cont-head .ch-sub{font:700 7pt var(--mono);letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.72)}
-
-  /* Categories with 1-3 brands: use the whole page */
+/* Categories with 1-3 brands: use the whole page */
   .category[data-count="1"] .brand-grid,.category[data-count="2"] .brand-grid,.category[data-count="3"] .brand-grid{
     grid-template-columns:1fr !important;grid-auto-rows:1fr;height:226mm;gap:6mm !important}
   .category[data-count="1"] .brand-card,.category[data-count="2"] .brand-card,.category[data-count="3"] .brand-card{height:100%;overflow:hidden}
@@ -610,6 +603,43 @@ h1,h2,h3{letter-spacing:-.02em}
     mask-image:linear-gradient(to bottom,rgba(0,0,0,.35) 0%,rgba(0,0,0,1) 55%)}
   .cat-body{background:transparent !important}
 }
+
+/* ---- Print: About page fills the whole A4 page, no gaps ---- */
+@media print{
+  #about{height:295mm;min-height:0 !important;padding:9mm 0 !important;box-sizing:border-box;overflow:hidden;break-inside:avoid;page-break-inside:avoid}
+  #about .wrap{height:100%;min-height:0 !important;display:flex !important;flex-direction:column;justify-content:flex-start !important;gap:7mm !important}
+  .about-head{flex:1 1 auto;min-height:0;display:flex !important;flex-direction:column !important;align-items:stretch !important;gap:6mm !important;margin:0 !important}
+  .about-head>.about-visual{order:-1 !important;width:100% !important;align-self:stretch !important;flex:1 1 auto;height:auto !important;min-height:70mm !important;background:linear-gradient(135deg,#0c1b3a,#091022) !important}
+  .about-head>div:first-child{flex:none}
+  .about-strip,.about-grid-cards{flex:none;margin:0 !important}
+  /* masks can make Chrome print the panel blank: use a gradient overlay instead */
+  .about-visual .about-grid-bg,.about-visual .about-cables,.about-moon{-webkit-mask-image:none !important;mask-image:none !important}
+  .about-moon.loaded{opacity:.85}
+  .about-visual::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#0c1b3a 0%,#0c1b3a 28%,rgba(12,27,58,0) 62%)}
+  .about-visual .about-cap{z-index:2}
+}
+/* ---- Repeated category header on continuation pages ---- */
+.cat-head-cont{display:none}
+@media print{
+  .cat-head-cont{display:flex !important;grid-column:1/-1;break-before:page;page-break-before:always;break-after:avoid;
+    margin:0 calc(-1 * clamp(1rem,3vw,2.5rem)) 1mm}
+}
+
+/* ---- Closing footer: ending text + copyright pinned to the bottom ---- */
+.site-footer .closing{margin:2.5rem 0 0;max-width:60ch}
+.site-footer .closing-eyebrow{display:block;font:700 .7rem var(--mono);letter-spacing:.24em;text-transform:uppercase;color:#ff4560;margin-bottom:.8rem}
+.site-footer .closing h2{color:#fff;font-size:clamp(1.6rem,3.4vw,2.4rem);font-weight:900;letter-spacing:-.02em;line-height:1.1}
+.site-footer .closing p{margin-top:1rem;color:#c7c9ce;line-height:1.65}
+@media print{
+  .site-footer{break-before:page;page-break-before:always;height:295mm;box-sizing:border-box;padding:22mm 0 14mm !important;margin:0 !important;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;overflow:hidden}
+  .site-footer .wrap{height:100%;display:flex;flex-direction:column}
+  .site-footer .brandmark{font-size:20pt}
+  .site-footer .closing{margin:auto 0;max-width:none}
+  .site-footer .closing h2{font-size:30pt}
+  .site-footer .closing p{font-size:12pt;max-width:140mm}
+  .site-footer .bottom{margin-top:0 !important}
+}
 </style>
 </head>
 <body>
@@ -622,7 +652,6 @@ h1,h2,h3{letter-spacing:-.02em}
 <nav aria-label="Main" class="nav-links" id="navlinks">
 <a href="#toc">Categories</a>
 <a href="#about">About</a>
-<a href="#distributors">Distributors</a>
 <a href="#catalogue">Search brands</a>
 </nav>
 </div>
@@ -719,25 +748,6 @@ h1,h2,h3{letter-spacing:-.02em}
 <div class="about-card" style="--h:222"><div class="ac-top"><span class="ac-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg></span><div><h3>Our Approach</h3><div class="ac-rule"></div></div></div><p>We bring the portfolios of specialized Philippine distributors into a single catalogue, giving integrators, resellers, and enterprise buyers a curated view of hardware, software, and services without managing many separate vendor relationships.</p></div>
 <div class="about-card" style="--h:48"><div class="ac-top"><span class="ac-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></span><div><h3>What You Will Find</h3><div class="ac-rule"></div></div></div><p>Brands organized into 18 solution categories, each with company background, product lineup, and distributor, so you can move from requirement to shortlist in one place.</p></div>
 <div class="about-card" style="--h:200"><div class="ac-top"><span class="ac-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9" r="2.2"/><path d="M3 19a6 6 0 0 1 12 0M14 19a4.5 4.5 0 0 1 8 0"/></svg></span><div><h3>Why Choose Us</h3><div class="ac-rule"></div></div></div><p>Whether you are scoping a data center refresh, building out a boardroom, or responding to a public bid, the Apex catalogue is designed to be your first stop.</p></div>
-</div>
-</div>
-</section>
-<section aria-labelledby="dist-title" class="section" id="distributors">
-<div class="wrap">
-<div class="dist-head">
-<div class="dist-eyebrow">Our Distributor Partners</div>
-<h2 id="dist-title">Our <span class="red">Distributor Partners</span></h2>
-<p class="lede">A network of specialized Philippine technology distributors bringing trusted brands and deep industry expertise to every engagement.</p>
-</div>
-<div class="dist-grid">
-<article class="dist-card" style="--h:352" data-slug="ardent"><div class="dist-logo"><img alt="Ardent Networks, Inc. logo" src="https://ardentnetworks.com.ph/wp-content/uploads/2021/07/Ardent-Logo-retina-logo-top-only.png" class="dl-logo" referrerpolicy="no-referrer" loading="lazy"/><span class="dl-fallback">AN</span></div><div class="dist-body"><span class="dist-tag"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>Enterprise ICT</span><h3>Ardent Networks, Inc.</h3><p>Value-added ICT distributor of enterprise and network technological solutions, established within LAMCO International.</p><span class="sol">Networking, Data Center, Security, Power, Cabling, UC</span></div><div class="dist-thumb" aria-hidden="true"><img alt="" data-cat="cat-001" class="dt-photo"/><span class="dt-fallback"></span></div></article>
-<article class="dist-card" style="--h:222" data-slug="iontech"><div class="dist-logo"><img alt="Iontech, Inc. logo" src="https://www.iontech.com.ph/wp-content/uploads/2023/04/iontech-logo-1.png" class="dl-logo" referrerpolicy="no-referrer" loading="lazy"/><span class="dl-fallback">IO</span></div><div class="dist-body"><span class="dist-tag"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>Computing & Consumer</span><h3>Iontech, Inc.</h3><p>Leading IT products distributor providing value-added distribution of 3C products.</p><span class="sol">Notebooks, Desktops, Monitors, Printers, Gaming, Storage, UPS</span></div><div class="dist-thumb" aria-hidden="true"><img alt="" data-cat="cat-005" class="dt-photo"/><span class="dt-fallback"></span></div></article>
-<article class="dist-card" style="--h:170" data-slug="versatech"><div class="dist-logo"><img alt="Versatech International logo" src="https://versatech.com.ph/wp-content/uploads/2016/04/Versatech-Logo-PNG-e1460969778497.png" class="dl-logo" referrerpolicy="no-referrer" loading="lazy"/><span class="dl-fallback">VE</span></div><div class="dist-body"><span class="dist-tag"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>Professional AV & UC</span><h3>Versatech International</h3><p>Full-service ICT distribution with expertise in professional A/V, unified communication, and collaboration.</p><span class="sol">Audiovisual, Conferencing, Signal Management, Displays, Projectors</span></div><div class="dist-thumb" aria-hidden="true"><img alt="" data-cat="cat-004" class="dt-photo"/><span class="dt-fallback"></span></div></article>
-<article class="dist-card" style="--h:28" data-slug="millennium"><div class="dist-logo"><img alt="Millennium Computer Tech logo" src="https://www.millennium.com.ph/images/Millennium-Web-Logo3.png" class="dl-logo" referrerpolicy="no-referrer" loading="lazy"/><span class="dl-fallback">MI</span></div><div class="dist-body"><span class="dist-tag"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>Computer Components</span><h3>Millennium Computer Tech</h3><p>Value-added distribution of computer components, systems, and consumer electronics as authorized distributor.</p><span class="sol">Storage, Memory, Flash Drives, SSDs, Peripherals, Surveillance</span></div><div class="dist-thumb" aria-hidden="true"><img alt="" data-cat="cat-006" class="dt-photo"/><span class="dt-fallback"></span></div></article>
-<article class="dist-card" style="--h:265" data-slug="imvi"><div class="dist-logo"><img alt="IMVI logo" src="https://static.wixstatic.com/media/5fac09_3433829b92994555a1096fbe89d0acc1~mv2.png/v1/crop/x_68,y_0,w_1900,h_580/fill/w_274,h_84,fp_0.50_0.50,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/5fac09_3433829b92994555a1096fbe89d0acc1~mv2.png" class="dl-logo" referrerpolicy="no-referrer" loading="lazy"/><span class="dl-fallback">IM</span></div><div class="dist-body"><span class="dist-tag"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>Networking & Data Comm.</span><h3>IMVI</h3><p>Stalwart in Philippine IT market since 1997, providing data communication equipment.</p><span class="sol">Routing, Switching, Wireless, IP Communication, Cabling, Datacenters</span></div><div class="dist-thumb" aria-hidden="true"><img alt="" data-cat="cat-002" class="dt-photo"/><span class="dt-fallback"></span></div></article>
-<article class="dist-card" style="--h:150" data-slug="phenom"><div class="dist-logo"><img alt="Phenomenal Solutions logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhb5BB5HG4nm3jMkueyQBGeF0k6V3OHAfiMlVfSi5TwH8x6sYgk_VhSl8&s=10" class="dl-logo" referrerpolicy="no-referrer" loading="lazy"/><span class="dl-fallback">PH</span></div><div class="dist-body"><span class="dist-tag"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>Mobile & Components</span><h3>Phenomenal Solutions</h3><p>Prominent Philippine IT distribution company specializing in laptops, components, and networking.</p><span class="sol">Notebooks, Monitors, Mini PCs, Components, Motherboards, SSDs</span></div><div class="dist-thumb" aria-hidden="true"><img alt="" data-cat="cat-012" class="dt-photo"/><span class="dt-fallback"></span></div></article>
-<article class="dist-card" style="--h:45" data-slug="asdi"><div class="dist-logo"><img alt="ASDI logo" src="https://asdi.ph/cdn/shop/files/asdi-logo_4839f406-c2b6-4f66-9139-fd1372bf0365_600x.png?v=1680498693" class="dl-logo" referrerpolicy="no-referrer" loading="lazy"/><span class="dl-fallback">AS</span></div><div class="dist-body"><span class="dist-tag"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>Printing & IT Supplies</span><h3>ASDI</h3><p>Premier IT hardware distributor, print solutions provider, and network security integrator.</p><span class="sol">Printers, Inks, Laptops, Desktops, IT Supplies, Security</span></div><div class="dist-thumb" aria-hidden="true"><img alt="" data-cat="cat-010" class="dt-photo"/><span class="dt-fallback"></span></div></article>
-<article class="dist-card" style="--h:190" data-slug="avesco"><div class="dist-logo"><img alt="Avesco Marketing logo" src="https://mms.img.susercontent.com/f2850111848d8f57744dc656047900a3_tn" class="dl-logo" referrerpolicy="no-referrer" loading="lazy"/><span class="dl-fallback">AV</span></div><div class="dist-body"><span class="dist-tag"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>Electrical & Industrial</span><h3>Avesco Marketing</h3><p>Driving force behind renowned brands in electrical, industrial, electronics, security, audio, and communication.</p><span class="sol">Electrical, Industrial, Security, Audio, Communication</span></div><div class="dist-thumb" aria-hidden="true"><img alt="" data-cat="cat-007" class="dt-photo"/><span class="dt-fallback"></span></div></article>
 </div>
 </div>
 </section>
@@ -990,7 +1000,7 @@ h1,h2,h3{letter-spacing:-.02em}
 <p class="brand-desc">Micro-Star International, Taiwanese electronics company founded in 1986 and headquartered in New Taipei City. MSI manufactures gaming notebooks, monitors, graphics cards, motherboards, SSDs, and cooling systems.</p>
 <p class="prod-label">Products</p><ul aria-label="Products and solutions" class="products"><li class="prod" data-key="laptop"><span class="thumb"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><rect height="11" rx="1.5" width="16" x="4" y="5"></rect><path d="M2 20h20l-1-4H3z"></path></svg></span><span class="pl">Notebooks</span></li><li class="prod" data-key="monitor"><span class="thumb"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><rect height="13" rx="2" width="20" x="2" y="4"></rect><path d="M8 21h8M12 17v4"></path></svg></span><span class="pl">Gaming Monitors</span></li><li class="prod" data-key="gpu"><span class="thumb"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><rect height="10" rx="1.5" width="18" x="2" y="7"></rect><circle cx="9" cy="12" r="3"></circle><circle cx="16" cy="12" r="1.5"></circle><path d="M20 9h2v6h-2M5 17v3"></path></svg></span><span class="pl">Graphic Cards</span></li><li class="prod" data-key="ssd"><span class="thumb"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><rect height="10" rx="2" width="18" x="3" y="7"></rect><path d="M7 11h4M7 14h2"></path><rect height="4" rx=".5" width="3" x="15" y="10"></rect></svg></span><span class="pl">SSDs</span></li><li class="prod" data-key="mobo"><span class="thumb"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><rect height="18" rx="2" width="18" x="3" y="3"></rect><rect height="5" width="5" x="7" y="7"></rect><path d="M15 7h3M15 10h3M7 16h10"></path></svg></span><span class="pl">Motherboards</span></li><li class="prod" data-key="desktop"><span class="thumb"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><rect height="18" rx="1.5" width="9" x="5" y="3"></rect><circle cx="9.5" cy="16" r="1"></circle><path d="M8 7h3M17 8h4v10h-4"></path></svg></span><span class="pl">Chassis</span></li><li class="prod" data-key="rack"><span class="thumb"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><rect height="20" rx="1.5" width="14" x="5" y="2"></rect><path d="M5 7h14M5 12h14M5 17h14M8 4.5h.01M8 9.5h.01M8 14.5h.01M8 19.5h.01"></path></svg></span><span class="pl">Cooling system</span></li></ul>
 </article>
-</div><p class="also" data-search="gmktec viewsonic"><strong>Also available:</strong> GMKtec, ViewSonic</p></div>
+</div></div>
 </section>
 <section aria-labelledby="cat-006-title" class="category" data-ic="drive" data-title="storage &amp; memory" id="cat-006" style="--h:28">
 <header class="cat-head"><img class="cat-img" alt="" hidden><svg aria-hidden="true" class="cat-wm" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><rect height="14" rx="2" width="18" x="3" y="5"></rect><circle cx="12" cy="12" r="3.5"></circle><path d="M17.5 8h.01"></path></svg><div class="wrap"><div class="cat-ic"><svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><rect height="14" rx="2" width="18" x="3" y="5"></rect><circle cx="12" cy="12" r="3.5"></circle><path d="M17.5 8h.01"></path></svg></div><div><h2 id="cat-006-title">Storage &amp; Memory</h2><p>HDD, SSD, flash, memory cards, modules, NAS.</p></div></div></header>
@@ -1112,13 +1122,13 @@ h1,h2,h3{letter-spacing:-.02em}
 <p class="brand-desc">Global video surveillance brand manufacturing analog HD cameras, IP network cameras, DVRs, and NVRs.</p>
 <p class="prod-label">Products</p><ul aria-label="Products and solutions" class="products"><li class="prod" data-key="camera"><span class="thumb"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="M3 8h13a2 2 0 0 1 2 2v6H5a2 2 0 0 1-2-2z"></path><circle cx="10" cy="12" r="2.5"></circle><path d="m18 11 3-2v7l-3-2M8 20h6"></path></svg></span><span class="pl">Analog HD Camera</span></li><li class="prod" data-key="camera"><span class="thumb"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="M3 8h13a2 2 0 0 1 2 2v6H5a2 2 0 0 1-2-2z"></path><circle cx="10" cy="12" r="2.5"></circle><path d="m18 11 3-2v7l-3-2M8 20h6"></path></svg></span><span class="pl">IP Network Camera</span></li><li class="prod" data-key="recorder"><span class="thumb"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><rect height="8" rx="2" width="20" x="2" y="8"></rect><circle cx="6" cy="12" r="1"></circle><path d="M10 12h8M5 19v1M19 19v1"></path></svg></span><span class="pl">Digital Video Recorder</span></li><li class="prod" data-key="recorder"><span class="thumb"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><rect height="8" rx="2" width="20" x="2" y="8"></rect><circle cx="6" cy="12" r="1"></circle><path d="M10 12h8M5 19v1M19 19v1"></path></svg></span><span class="pl">Network Video Recorder</span></li></ul>
 </article>
-<article class="brand-card" data-dist="Millennium" data-search="dahua innovation beyond vision. chinese video surveillance manufacturer headquartered in hangzhou, producing ip cameras, recorders, video management software, and storage media. millennium dram flashdrives micro sd ssd" data-slug="dahua"><div aria-hidden="true" class="brand-media"><svg aria-hidden="true" class="bg-ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="M3 8h13a2 2 0 0 1 2 2v6H5a2 2 0 0 1-2-2z"></path><path d="m18 11 3-2v7l-3-2M7 20h6"></path></svg><span class="mono">DA</span><img alt="Dahua logo" class="brand-logo" hidden=""/></div>
+<article class="brand-card" data-dist="Millennium" data-search="dahua innovation beyond vision. chinese video surveillance manufacturer headquartered in hangzhou, producing ip cameras, recorders, video management software, and storage media. millennium ip cameras recorders video management software storage media" data-slug="dahua"><div aria-hidden="true" class="brand-media"><svg aria-hidden="true" class="bg-ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="M3 8h13a2 2 0 0 1 2 2v6H5a2 2 0 0 1-2-2z"></path><path d="m18 11 3-2v7l-3-2M7 20h6"></path></svg><span class="mono">DA</span><img alt="Dahua logo" class="brand-logo" hidden=""/></div>
 <div class="brand-top"><h3>Dahua</h3></div>
 <p class="brand-tagline">INNOVATION BEYOND VISION.</p>
 <p class="brand-desc">Chinese video surveillance manufacturer headquartered in Hangzhou, producing IP cameras, recorders, video management software, and storage media.</p>
-<p class="prod-label">Products</p><ul aria-label="Products and solutions" class="products"><li class="prod" data-key="dram"><span class="thumb"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><rect height="9" rx="1" width="20" x="2" y="7"></rect><path d="M5 10h3v3H5zM10 10h3v3h-3zM15 10h3v3h-3zM5 16v3M8 16v3M11 16v3M14 16v3M17 16v3M20 16v3"></path></svg></span><span class="pl">DRAM</span></li><li class="prod" data-key="flash"><span class="thumb"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><rect height="13" rx="2" width="10" x="7" y="8"></rect><path d="M9 8V3h6v5M10 12h1M13 12h1"></path></svg></span><span class="pl">Flashdrives</span></li><li class="prod" data-key="flash"><span class="thumb"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><rect height="13" rx="2" width="10" x="7" y="8"></rect><path d="M9 8V3h6v5M10 12h1M13 12h1"></path></svg></span><span class="pl">Micro SD</span></li><li class="prod" data-key="ssd"><span class="thumb"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><rect height="10" rx="2" width="18" x="3" y="7"></rect><path d="M7 11h4M7 14h2"></path><rect height="4" rx=".5" width="3" x="15" y="10"></rect></svg></span><span class="pl">SSD</span></li></ul>
+<p class="prod-label">Products</p><ul aria-label="Products and solutions" class="products"><li class="prod" data-key="camera"><span class="thumb"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><path d="M3 8h13a2 2 0 0 1 2 2v6H5a2 2 0 0 1-2-2z"></path><circle cx="10" cy="12" r="2.5"></circle><path d="m18 11 3-2v7l-3-2M8 20h6"></path></svg></span><span class="pl">IP Cameras</span></li><li class="prod" data-key="recorder"><span class="thumb"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><rect height="8" rx="2" width="20" x="2" y="8"></rect><circle cx="6" cy="12" r="1"></circle><path d="M10 12h8M5 19v1M19 19v1"></path></svg></span><span class="pl">Recorders</span></li><li class="prod" data-key="monitor"><span class="thumb"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><rect height="13" rx="2" width="20" x="2" y="4"></rect><path d="M8 21h8M12 17v4"></path></svg></span><span class="pl">Video Management Software</span></li><li class="prod" data-key="hdd"><span class="thumb"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewbox="0 0 24 24"><rect height="14" rx="2" width="18" x="3" y="5"></rect><circle cx="11" cy="12" r="3.5"></circle><path d="M11 12l2-1.5M18 8h.01"></path></svg></span><span class="pl">Storage Media</span></li></ul>
 </article>
-</div><p class="also" data-search="hikvision"><strong>Also available:</strong> Hikvision</p></div>
+</div></div>
 </section>
 <section aria-labelledby="cat-010-title" class="category" data-ic="print" data-title="printing" id="cat-010" style="--h:190">
 <header class="cat-head"><img class="cat-img" alt="" hidden><svg aria-hidden="true" class="cat-wm" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"></path><rect height="7" width="10" x="7" y="14"></rect></svg><div class="wrap"><div class="cat-ic"><svg aria-hidden="true" class="ic" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24"><path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2"></path><rect height="7" width="10" x="7" y="14"></rect></svg></div><div><h2 id="cat-010-title">Printing</h2><p>Printers, inks, cartridges, label printers.</p></div></div></header>
@@ -1386,7 +1396,12 @@ h1,h2,h3{letter-spacing:-.02em}
 <div class="wrap">
 <div class="brandmark"><span class="ax">APEX</span><span class="in">Innovations</span></div>
 <p>Powerhouse of Transformative Solutions.</p>
-<div class="bottom"><span>© 2026 Apex Innovations. All rights reserved.</span><a href="#cover">Back to top</a></div>
+<div class="closing">
+<span class="closing-eyebrow">Thank you</span>
+<h2>Let&rsquo;s build what&rsquo;s next, together.</h2>
+<p>Thank you for exploring the Apex Innovations catalogue. Whether you are refreshing a data center, equipping a boardroom or responding to a public bid, our team is ready to help you move from requirement to shortlist with the right brands and solutions.</p>
+</div>
+<div class="bottom"><span>&copy; 2026 Apex Innovations. All rights reserved.</span><a href="#cover">Back to top</a></div>
 </div>
 </footer>
 <script>
@@ -1515,7 +1530,7 @@ h1,h2,h3{letter-spacing:-.02em}
         });
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
-    ["toc", "about", "distributors", "catalogue"].forEach(function (id) {
+    ["toc", "about", "catalogue"].forEach(function (id) {
       var el = document.getElementById(id); if (el) spy.observe(el);
     });
   }
@@ -1637,17 +1652,17 @@ h1,h2,h3{letter-spacing:-.02em}
       "panduit": "https://www.dutchdatacenters.nl/wp-content/uploads/2023/07/Panduit.png",
       "starlink-tp-link": "https://1000logos.net/wp-content/uploads/2024/01/TP-Link-Logo.png",
       "teltonika": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSJ5KbWBG9ucRKHVHxH2Y1jMtJxsgk6Sba6Jl78m9sPOg&s=10",
-      "vertiv": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRQQkBs5eHaZ8NVk5PxHYiA8ehi-NOU41tBQD54rlR0pQ&s=10",
+      "vertiv": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQP1Yn93ExLygt2fLLorxkm4vcJ4vASLwKULPmAvb6ucg&s=10",
       "zimbra": "https://cdn.prod.website-files.com/628f5036c767088bc482d45b/63ad192c087e1a5af6470466_zimbra.png",
       "acer": "https://logos-world.net/wp-content/uploads/2022/11/Acer-Logo.png",
       "brother": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSGLFLc4QvOvcKehddg4Ds3-q1UwsWa_4YoVTIJi4vR4w&s=10",
       "canon": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Canon_logo.svg/1280px-Canon_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
       "epson": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Epson_logo.svg/3840px-Epson_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
-      "hp": "https://movingbrands.com/wp-content/uploads/2023/09/MB-HewlettPackard-001-Cover-2000x1124.jpg",
+      "hp": "https://1000logos.net/wp-content/uploads/2017/02/HP-symbol.jpg",
       "lenovo": "https://media.lenovobrandworld.fiestic.com/2022/06/08010946/LenovoLogo_POS-Red-H.png",
       "brightlux-led": "https://www.brightluxled.com.ph/wp-content/uploads/2022/02/BrightLux-LED-Official-LOGO-PNG-Transparent-BG.png",
       "brightlux-solar": "https://www.brightluxled.com.ph/wp-content/uploads/2022/02/BrightLux-LED-Official-LOGO-PNG-Transparent-BG.png",
-      "firefly": "https://www.electxelectricalsupply.com/cdn/shop/collections/ifoto-ai_1749304089097.png?v=1750592162&width=750",
+      "firefly": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Firefly_Logo.svg/3840px-Firefly_Logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
       "canovate": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQNdB77igMCDkWMLQhsfkDUSuNFXq-1E8yeUcGnw1HLz8ksQn5E8h5ywk9B&s=10",
       "carbonite": "https://www.carbonite.com/assets/images/carb-seo-image-default.png",
       "green-radar": "https://www.edvance.hk/wp-content/themes/edvancehk/images/vendors/greenradar-min.png",
@@ -1656,40 +1671,40 @@ h1,h2,h3{letter-spacing:-.02em}
       "vssp": "https://veritysystems.com/wp-content/uploads/vs-logo-new.png",
       "apc": "https://upload.wikimedia.org/wikipedia/commons/b/b4/LogoAPC.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
       "asus": "https://logos-world.net/wp-content/uploads/2020/07/Asus-Logo-1995-present.png",
-      "accutone": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKYr1jR_ot018CIF1GddNPQCYVkbfuXLZNiXiY9r6R3g&s=10",
+      "accutone": "https://static.wixstatic.com/media/f31b4e_f191b4fc03164bff9bf5389b124f9326.gif",
       "adata": "https://upload.wikimedia.org/wikipedia/en/6/66/ADATA_logo.svg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
-      "biostar": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8Wq_mIWLO_bfePm1VLmsxJlQMWHT3X2XYbpqyLy8fFw&s=10",
-      "bluetti": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSeUz_ISJIsg9WvsTUBq5IxNQhQ0Lk8uPe_ItvfOzpsWQ&s",
+      "biostar": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQWblkHPNrKxcs7d_Ef4_5Q67ctr-9Yi68YrJ3p_DJzg&s=10",
+      "bluetti": "https://drive.ifa-berlin.com/drive/2025/12/_cache/543408693b66ed43de231dbb6435dfb0_91edbd354384ecc7525c2f23c2be2e92.png.webp",
       "cricut": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Cricut_logo.svg/3840px-Cricut_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
       "dell": "https://upload.wikimedia.org/wikipedia/commons/8/82/Dell_Logo.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
       "hyperx": "https://thumb.wikimedia.org/wikipedia/en/thumb/4/4c/HyperX_Logo.svg/1280px-HyperX_Logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=thumbnail",
-      "hyundai": "https://1000logos.net/wp-content/uploads/2018/04/Hyundai-Logo-2011.png",
+      "hyundai": "https://hyundaitechnology.com/web/image/132687-d97a7a4b/HY%20HYUNDAI%402x.png",
       "inno3d": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRuS6TQ2T6ACHX7cYNMSKFmmc5aP7L9wGKc4S_m2vjLB-0_H4SPM_tN9Wdf&s=10",
       "intel": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Intel_logo_%282006-2020%29.svg/250px-Intel_logo_%282006-2020%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
-      "jbl": "https://1000logos.net/wp-content/uploads/2023/07/JBL-logo.png",
+      "jbl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSoI6fp_T23m9xFq9mZZEuE-mgGfCPv8Lmi3YtNSr2RGJFJ-aJ_xP6sNCY&s=10",
       "jisulife": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQPo_NNpr-T8NESCtBbN2eS8rgrJqT00_1ZujBVGuKrHRtVK2O6l2B_1t4B&s=10",
       "kingston": "https://logos-world.net/wp-content/uploads/2020/11/Kingston-Emblem.png",
       "logitech": "https://1000logos.net/wp-content/uploads/2020/05/Logitech-Logo.png",
       "msi": "https://logos-world.net/wp-content/uploads/2020/11/MSI-Logo.png",
       "niimbot": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzqpYvsbYxcWGVcSY2ySdTD3oB8vJ58Q6J8kEXPiobEVO5cjBhu3H5HHE&s=10",
       "nzxt": "https://upload.wikimedia.org/wikipedia/en/9/9d/NZXT_black_logo.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
-      "razer": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWoc1PzVRxpLXYWmlbXyZIrKC6RtE3ETptxNj9-wBGrsQNS9xBn0afEUYt&s=10",
+      "razer": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTyC1_CwNZ0_AkJ362nkAqIRywoafyANknrCyWXYdIBbw&s=10",
       "seagate": "https://www.seagate.com/content/dam/seagate/assets/stories/media-assets/company-logos/seagate_PMS_horizontal_pos.png",
       "simplus": "https://acvcap.com/wp-content/uploads/2023/03/Simplus-logo.jpeg",
-      "steelseries": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqevCRsrdd541IdsIvkuYgqEL2VMFR4Oj7PRr0eFT5iAtqxfHHxYoOVsrk&s=10",
-      "ugreen": "https://upload.wikimedia.org/wikipedia/commons/7/75/UGREEN_wordmark.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original",
+      "steelseries": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_vCKcEnA9szgSYLAhZ2LbswQllo9WacOn9ikaOiGNjCnHNDpkgEIRdhI&s=10",
+      "ugreen": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSn3Acdeu0E2KQQMwsY2uw9iS4mvR0G1Afuez3Tpi1upGzWb7Ginhg6AcA&s=10",
       "wacom": "https://1000logos.net/wp-content/uploads/2021/05/Wacom-logo.png",
       "cp-plus": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRof7g3xt0art2TYvoGjLLkqooArgSUIhfiyjZDCxdlMQ&s=10",
       "dahua": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Dahua_Technology_logo.jpg/1280px-Dahua_Technology_logo.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
       "hikvision": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Hikvision_logo.svg/3840px-Hikvision_logo.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail",
       "lacie": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFj3azddohKozzmUzZWQyhWPBRiq4WDyigQi9mpohaBw&s=10",
       "motivo": "https://pandariders.foodpanda.ph/wp-content/uploads/sites/52/2024/07/Copy-of-Motivo-Red-LOGO.png",
-      "netac": "https://i.pinimg.com/474x/ff/c3/dc/ffc3dc68bbb6c2ba6ed0edce63b0783b.jpg",
+      "netac": "https://lobcom.com.hk/wp-content/uploads/2022/09/Netac-logo.jpg",
       "promate": "https://promate.com.ph/wp-content/themes/newtheme/images/logo.png",
       "samsung": "https://images.samsung.com/is/image/samsung/assets/us/about-us/brand/logo/mo/360_197_1.png?$720_N_PNG$",
       "sandisk": "https://umbrex.com/wp-content/uploads/2026/04/Sandisk-Logo.png",
       "transcend": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSs7bNetTVIlNnbPEdxh-CTFa9qAYdnno7cwu_E5qg4KV9chWLe0_sJJcY&s=10",
-      "xigmatek": "https://uptodate.store/wp-content/uploads/2025/11/sm-67b071bc236dd-XIGMATEK-300x300.png",
+      "xigmatek": "https://cdnxn.mindtech.ae/web/icons/brand/xigmatek.png",
       "aten": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT413H73X_cUjDjoJo3Ih55lvkZzOnu1MYXneYoqUW3rN8J-W2FY-0NxTwg&s=10",
       "atlona": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdKk54TNGMVqnOdvtPNvlSXK-KvHm-DGkkPPLWu4lnCw&s=10",
       "btech": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTWfbrly445qEEKbCuM0xdNCL8TzmHtjUMoVMJvVmfb7Q&s=10",
@@ -1747,38 +1762,38 @@ h1,h2,h3{letter-spacing:-.02em}
     // If a picture fails to load, that card keeps its product tiles instead. Cards without an entry keep them too.
     overview: {
       "cat-001/cisco": "https://flux-it.co.uk/wp-content/uploads/2026/11/flux-cisco-portfolio.png",
-      "cat-001/starlink-tp-link": "https://abujaguide.com.ng/wp-content/uploads/2026/04/Get-Starlink-in-Abuja-3.jpg",
-      "cat-001/teltonika": "https://images.openai.com/static-rsc-4/2rn2GxBVyssDENYEjyHQxF3ZHnW7l8Im5WTZUnwkUDcLkSUG_hlHpDNXx9v7fbEElwVBP42j44FLOTelyfqoHDfyL26P53cUlvD4kneQ_d8i5YwErO6R9aME8pth7bbAjXgpIwrEoutRLO_sdubcca_B0G8-Cx2s6EzJ6dhu_6cSweAcKDBcDhY3yeIo8Bww?purpose=fullsize",
+      "cat-001/starlink-tp-link": "https://s.alicdn.com/@sc04/kf/A84469995fbe2470ca8f55d4a386ca817O.jpg_640x640.jpg",
+      "cat-001/teltonika": "https://aikominternational.com/wp-content/uploads/2023/10/Teltonika-hero.png",
       "cat-001/linksys": "https://images.openai.com/static-rsc-4/72-lwTjItjXgbFjJ1vAiRIBgJ0DymnICBca0QbQbWiyR78-KpneclIFwb35BWlPvs3x-v1qsYc9IDdCFGxinWjs4wifbPyl8YUDwWSnNC6ZeMixyQU6v5yEsBO4qF1EtZMM7CVYKqxvvD5mTNy6ZMSCre3PEm8LYH6i8wq812YQkmb9chZuz6vjf2aGMFIpC?purpose=fullsize",
-      "cat-002/panduit": "https://rspsupply.com/images/product/medium/Panduit-PUO6C04BL-CEG-S.jpg",
-      "cat-002/canovate": "https://canovate.com/wp-content/uploads/2023/12/2023-SHORTFORM-CATALOG-ENG-725x1024.webp",
+      "cat-002/panduit": "https://summit.com/sites/default/files/styles/small_hq/public/image/2025-06/din-rail-duct.png?itok=9on6-S6r",
+      "cat-002/canovate": "https://canovate.com/wp-content/uploads/2024/01/CANHT11-Series-Tower-Online-UPS-6-20kVA.webp",
       "cat-002/siemon": "https://images.openai.com/static-rsc-4/MAVNWxbhCcs2YnTVPaIOF8xsqyCA3C_Ap3bfETM_Yn2r09cg9PAypepUMFcSP3GTmKPXvyV_Ti5IPk4ewRClqAVPnxW-wPlCMugeNQ7rgK3-phJN-0vyDcDNqHDhuJM_e2bcCby-lKd-_Rln6l5jTBI1jEfYnBppmVIiE4thhrUDtHjd3RK0G4uE9rUzZIcv?purpose=fullsize",
       "cat-003/grandstream": "https://www.grandstream.com/hs-fs/hubfs/Videos/Homepage%20Video%20Clips/Grandstream%20clip%20thumbnail.png?width=1400&name=Grandstream%20clip%20thumbnail.png",
       "cat-004/aten": "https://images.openai.com/static-rsc-4/V-s9rfuk2Szn7o14JfAZ25sdip0nug7OSzByVQg_dqxkP6aNg5foaw7uFdIqV7TXNoj50iXS4d2a4X2TZN75EcZrJ0zGNM0oWySpM8qDNMa82AbYI7NuU7cKBV2xe--bj6fIBK9jQ7Ycn-_vc9dln0aNfgajfbxU1clWzuhV2G4fksRgNJI6BjQlZ2MfWmIf?purpose=fullsize",
-      "cat-004/atlona": "https://cdn.inavateonthenet.net/images/atlona_omega_family.jpg",
+      "cat-004/atlona": "https://www.kayreach.com/assets/brands/products/atlona/at-ome2-e2311-v1.webp",
       "cat-004/btech": "https://www.btechavmounts.com/wp-content/uploads/2026/09/B-Tech-Showroom-1920x1278.jpg",
       "cat-004/barco": "https://assets.barco.com/transform/4611c386-ab5a-4b21-8cb3-907e98c8a27b/Clickshare_range_with_panorama_projector-jpg",
       "cat-004/biamp": "https://downloads.biamp.com/assets/images/default-source/biamp-50/50-year-landing-page_new_products-jan26.png?sfvrsn=b80efe16_5",
       "cat-004/bose": "https://www.lightsoundjournal.com/wp-content/uploads/2019/06/Bose.png",
-      "cat-004/canare": "https://www.canare.co.jp/en/image/main_visual_products_767x767.webp",
-      "cat-004/christie": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcTD67akkl3lOhBRkT63nZWgZvu-2yxvIadL_akb0EK4ELf3FiEV",
-      "cat-004/crestron": "https://mma.prnewswire.com/media/2083574/Crestron_Electronics_1.jpg?p=medium",
-      "cat-004/cyber-acoustics": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcRqKuTiBliaX-OhCbGRsFRk_06ArfH4Nuf2ErDriVUofvIIJU-E",
-      "cat-004/fonestar": "https://fonestar.com/wp-content/uploads/2026/02/fonestar-bodegon-aip.jpg",
+      "cat-004/canare": "https://ejktf7bo9dk.exactdn.com/wp-content/uploads/2022/01/fibre_optic_wire-1.png?strip=all",
+      "cat-004/christie": "https://www.christiedigital.com/globalassets/.catalog/products/images/christie-lw555/_0053_christie-lw555-lcd-digital-projector-image1.png",
+      "cat-004/crestron": "https://kenticoprod.azureedge.net/kenticoblob/crestron/media/crestron/generalsiteimages/featured%20pages%20v2/one%20touch%20meetings/replace-image.png",
+      "cat-004/cyber-acoustics": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSsQzZhBiFboL22pHtxq4Q9lJulbK4AMy9hq8QBjK_nug&s=10",
+      "cat-004/fonestar": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS2jFOf09v9GIXwyUreYTajvkVDDRJvtGmSrOVGYVHcAw&s=10",
       "cat-004/jabra": "https://www.jabra.com/_next/image?url=https%3A%2F%2Fassets2.jabra.com%2Fb%2Fe%2F4%2F5%2Fbe455c573a5fe54a4d74a5e692eec81aebbef91a_Jabra_PanaCast_50_Room_System2_IP_Controller.png&w=1080&q=75",
       "cat-004/kramer": "https://cdn.kramerav.com/web/images/Support/Products%20photos%20picture.jpg",
       "cat-004/legrand": "https://res.cloudinary.com/iml/image/upload/w_1024,c_scale/c_crop,g_custom/w_1024,c_scale/v1654685909/widgetdocs/Legrand_AV-Infocomm-Collage_wmcuoi.jpg",
       "cat-004/lenovo": "https://p2-ofp.static.pub/ShareResource/anz/img/Think-smart-product-banner-900x660-0703.png",
-      "cat-004/logitech": "https://resource.logitech.com/w_1200,h_630,c_limit,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/video-conferencing/rally-bar/buy/rally-bar-twitter-image.jpg?v=1",
-      "cat-004/lumens": "https://www.mylumens.com/images/pdt2/0202310161149283047.png",
-      "cat-004/panasonic": "https://na.panasonic.ca/hs-fs/hubfs/PCI%20-%20Panasonic%20North%20America%20Canada/Professional%20Video/Product%20Pages%20-%20Images/PTZ%20Cameras/Pro_AV_Hero%20Banner_Collage.jpg?width=2000&height=800&name=Pro_AV_Hero%20Banner_Collage.jpg",
-      "cat-005/dell-csg": "https://www.awn.com/sites/default/files/styles/original/public/image/featured/2020_optiplex_family_image-1280.jpg?itok=KmO5gUWF",
+      "cat-004/logitech": "https://benson.ph/cdn/shop/products/rally-simple-to-setup-2-desktop-v2.webp?v=1657605238&width=2002",
+      "cat-004/lumens": "https://teksel.si/upload/catalog/product/8766/vc-b11u-1_65b102d91e761.png",
+      "cat-004/panasonic": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_m5iNdolY_TSTpFbSECTz_UcNWzVPfmmUEtCc7vQQ6tG3vGrZZU6lOGc&s=10",
+      "cat-005/dell-csg": "https://info.exertis.ie/hs-fs/hubfs/Dell%20Precision%20Landing%20Page%20Product%20Images%20(10).jpg?width=500&height=500&name=Dell%20Precision%20Landing%20Page%20Product%20Images%20(10).jpg",
       "cat-005/dell-isg": "https://distribution.logicom.net/media/13361/isg-png.png?width=1920&v=1d8390ab704c930",
-      "cat-005/acer": "https://erp-image.sgliteasset.com/_next/image?url=https%3A%2F%2Fcdn1.sgliteasset.com%2FIUCOMPUTERSDNBHD%2Fimages%2Fcollection%2Fcollection-30131%2Fcached%2FZv80yG0C67d25ab76c07b_1741839031_420x420.jpg&w=3840&q=75",
+      "cat-005/acer": "https://kservico.com.ph/wp-content/uploads/2025/09/Website-Products-37.png",
       "cat-005/asus": "https://dlcdnwebimgs.asus.com/gain/66bde52b-91b5-4b66-854d-464f6a01d310/w600",
       "cat-005/dell": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR5Q-NWgOkiFyzo4nTaIVU1jsO73uA0xaoSGDTYQ8xh4YrQPOPu",
       "cat-005/hp": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQsQLgO1fEeqF3zatDHxYxCAxsuf6lcOzGbPmqN4YzRRo3Y6TwB",
-      "cat-005/intel": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcT0cNTHCG-p714ht_gxSmSI1Rn-c5InjR9DF1ix1jwTAx-nMOCy",
+      "cat-005/intel": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQmkqtGlfY9AegpWlf7QyVBSRjG6jxDhRzTotZffIVNagtPo_4-xP4AU2SE&s=10",
       "cat-005/msi": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR7BT4wBjwin3V6MUI3YUaDY-3aN9_DkY5u2ntDt_mn3d_QLKpReHeM1HD7PEU",
       "cat-006/adata": "https://sc-c.digikeyassets.com/-/media/Images/Product%20Highlights/A/ADATA/Industrial-Grade%20NVMe-SATA%20Solid%20State%20Drive%20and%20Memory%20Cards/NVMe-SATA-SSDs-and-Memory-Cards-FULL.jpg?la=en&ts=306fe09f-7a2d-4126-8792-58ab4ef73acf",
       "cat-006/kingston": "https://media.kingston.com/europe/press-release/2020/04/Kingston-SSDs.png",
@@ -1788,10 +1803,10 @@ h1,h2,h3{letter-spacing:-.02em}
       "cat-006/sandisk": "https://sonnydickson.com/wp-content/uploads/2022/07/SanDisk-Main-V3-min.png",
       "cat-006/transcend": "https://prod-cdn.prod.asbis.io/s3size/el:t/f:webp/h:689/rt:fill/w:894/plain/s3://cms/product/b0/69/b069d29dff0aff1b0129c7a03131af62/transcend_800x600.webp",
       "cat-007/delta": "https://www.deltapowersolutions.com/media/images/products/Delta-UPS-System.jpg",
-      "cat-007/vertiv": "https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQ48RynFKqEzRFLZDqh9292mJ8cyge1Z4hDJMpRfO8NuFDk6dxf",
+      "cat-007/vertiv": "https://www.vertiv.com/48eab4/globalassets/images/800x600-gxe1-3-image-runtime-tool.png",
       "cat-007/firefly": "https://down-ph.img.susercontent.com/file/ph-11134207-7ra0r-mcvhz8convxqd7",
       "cat-007/apc": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQAaVAuQJ8xo8KDCGNUpykaI8h2MuSFy4kKDhMu65EM4cXLTcew",
-      "cat-007/bluetti": "https://s3.eu-west-1.amazonaws.com/files.visiotech.es/images/stories/news/noticia_bluetti/bloque_2.jpg",
+      "cat-007/bluetti": "https://www.bluettipower.ph/cdn/shop/files/Elite100v2_1x_503e2bb1-11e8-45a1-81fa-e9ef6698cf02.png?v=1755585030",
       "cat-008/bitdefender": "https://www.bitdefender.com/content/dam/bitdefender/business/products/msp/MSP_video.png",
       "cat-008/fortinet": "https://datacenter360.ca/wp-content/uploads/2025/03/fortigate-family-big.webp",
       "cat-008/green-radar": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcSNWd1yD3U5i0U3phLydG_29G5bfI6-k5AfAQAN79k4im8CHVbnXDUcaxvzK5M",
@@ -1804,36 +1819,36 @@ h1,h2,h3{letter-spacing:-.02em}
       "cat-010/hp": "https://cdn.mos.cms.futurecdn.net/FdA4FTFopuNzmKpKkxEqBc.jpg",
       "cat-010/niimbot": "https://goalsandreamstech.com/cdn/shop/files/niimbot-label-printer.webp?v=1788360406&width=1400",
       "cat-011/accutone": "https://static.wixstatic.com/media/f31b4e_a46de297ef184159a18376d41d3ba467~mv2.png/v1/fit/w_500,h_500,q_90/file.png",
-      "cat-011/biostar": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS6Dt-Qztr1k1pBb2ff6CteOZ-xqv6qJgWF1e-u_o9ETuo3KqHpwdEy2Di5&s=10",
-      "cat-011/hyperx": "https://hyperx.com/cdn/shop/collections/GTA6_HyperX_28.jpg?v=1794410186",
-      "cat-011/inno3d": "https://www.inno3d.com/sites/default/files/inline-images/INNO3D_50_series_press_banner-01_1.jpg",
-      "cat-011/logitech": "https://www.techpowerup.com/img/vIobD47umZKHu8KK.jpg",
-      "cat-011/nzxt": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTeU6ysbaEvNINzhbJsk46QZYgERF_9wuvze6YVbNZ4TP8ezSIE6IJJ6aY4&s=10",
-      "cat-011/razer": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjgRNDwVQyW6b5mP4FjyKpMTpCg0NBKBCyw9RXYoU3d594CPnOK8CGSy7V&s=10",
-      "cat-011/steelseries": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQxyoW9nqFISBmsGTUcp_JFOsYKw_qcvaqdl7cS5OpAqCVz1r74PT5uHzE&s=10",
+      "cat-011/biostar": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRSrQ-rvqovG_7K8yGmRAhD2U7AKapaLUKPCZBj5o9J1g&s=10",
+      "cat-011/hyperx": "https://hyperx.com/cdn/shop/files/Bundle_CloudIIISWirelessRed_SagaProWireless.jpg?v=1752699621",
+      "cat-011/inno3d": "https://inno3d.com/sites/default/files/2023-12/INNO3D%20GeForce%20RTX%203060%20Twin%20X2%20-%2001_0.png",
+      "cat-011/logitech": "https://resource.logitech.com/w_416,h_416,ar_1,c_pad,q_auto,f_auto,dpr_1.0/d_transparent.gif/content/dam/logitech/en/products/combos/wave-keys-and-lift-hard-combo/gallery/us/wave-keys-lift-mouse-combo-gallery-graphite-1.png",
+      "cat-011/nzxt": "https://nzxt.com/images/width=800,format=auto/9eca8844a997ba77f2f2a37da2c25568cfe1020df4874341f4529a9417a53430",
+      "cat-011/razer": "https://assets.razerzone.com/press/blue/projectblue.png",
+      "cat-011/steelseries": "https://images.ctfassets.net/hmm5mo4qf4mf/7tSln6l9gp3Xhcbx0jWsYN/0e947bfefcb76dfd702a02f290a9ebeb/arctis_nova_elite_sage_gold_img_buy_primary.png?fm=webp&q=90&fit=scale&w=1920",
       "cat-011/ugreen": "https://www.gadgetmatch.com/wp-content/uploads/2026/09/260930-GadgetMatch-UGREEN-Nexode-Pro-160W-MagFlow-Pro-Power-Bank-MagFlow-Foldable-Wireless-Charger-Featured.jpg",
-      "cat-011/wacom": "https://estore.wacom.com/media/wysiwyg/1_WEG_Images/Wacom-holiday-offers-hp.jpg",
-      "cat-011/motivo": "https://volumio.com/_astro/cover._q_eq5a1_ZwRm49.webp",
-      "cat-011/netac": "https://m.media-amazon.com/images/S/aplus-media-library-service-media/51938bb7-ddcb-4dcd-acd9-172d65aec491.__CR0,0,800,600_PT0_SX800_V1___.jpg",
-      "cat-011/promate": "https://promate.net/cdn/shop/files/Exclusive_Offers_Just_for_You_1500x.jpg?v=1761116477",
+      "cat-011/wacom": "https://estore.wacom.com/media/wysiwyg/wacom-one-mnu-5.png",
+      "cat-011/motivo": "https://www.motivo.shop/uploads/201911/2019110117430609.png",
+      "cat-011/netac": "https://www.millennium.com.ph/images/Products/U197-A.jpg",
+      "cat-011/promate": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFfVsqGfaP0kdeOj05FO5opg7PywVbAv7Lg2DXxTVM6uL-zSNmY8nKbQg&s=10",
       "cat-011/colorful": "https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcScWiVryGr3gBe045ZN9RYe84vyS7Q1BqoeSEAfr_daaejaYpZlpYOr2ZCOuQs",
-      "cat-011/xigmatek": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXf_6RY8TfCq0CIZOpOi9UtzB1Iioa2R5TPC4KWfsO-xafZHToggIIAjE&s=10",
+      "cat-011/xigmatek": "https://computecheg.com/wp-content/uploads/2026/02/01-Computer-Parts-1.png",
       "cat-012/cricut": "https://cricut.com/blog/wp-content/uploads/2020/11/Stacked-Banner-scaled.jpg",
       "cat-012/jbl": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGQpKgEdZ3obC41ogEtlTUNg9dn3HvkJx3qs1pyqPVVORIrDZTrkxHgf7H&s=10",
-      "cat-012/jisulife": "https://jisulife.ph/cdn/shop/files/free_engrave_Shopify.png?v=1793872263&width=3840",
-      "cat-012/simplus": "https://img.lazcdn.com/g/ff/kf/S351d1f69417e4acb898dbc1d4f0c3d88H.jpg_720x720q80.jpg",
-      "cat-013/packetworx": "https://packetworx.com/wp-content/uploads/2024/10/Featured-Article-Agri-Image.png",
-      "cat-013/lifesmart": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQi1M4pEtmmZLxImsWQhVb_lqoesGcrx-DZ1F6LsoKj36xMjGD6kr8UnshW&s=10",
+      "cat-012/jisulife": "https://jisulife.com/cdn/shop/files/black-handheld_fan-FHP01M.webp?v=1788937624&width=2048",
+      "cat-012/simplus": "https://ansons.ph/wp-content/uploads/2025/11/05_GTJH022CW00-VIP_08.png",
+      "cat-013/packetworx": "https://packetworx.com/wp-content/uploads/2026/08/packetworx-packetsense-rainfall-1024x683.png",
+      "cat-013/lifesmart": "https://www.mtbd.net/assets/uploads/product-featured-128.png",
       "cat-014/zimbra": "https://blog.zimbra.com/wp-content/uploads/2021/02/Zimbra_og_image.png",
       "cat-014/carbonite": "http://t3.gstatic.com/images?q=tbn:ANd9GcR1u0W4rIOGl3PUCvWx0TrSDC5sD0wPRZ73zOz9bfyDuJtLs5_wUJk71QIU_eyR7A",
       "cat-015/brightlux-led": "https://m.media-amazon.com/images/S/al-na-9d5791cf-3faf/f5fe226d-62ab-46cd-9603-27f1c148dba0._CR0%2C0%2C3000%2C1500_.jpg",
       "cat-015/brightlux-solar": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5hqZ6Dl_CaS9puxilp-lCpiUOaJAhWYYHtC3GPosGLj53LjEAzCXKRV4O&s=10",
       "cat-016/hikvision": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ735XJ3kDHRMoMRl0eLXtUuyPI-T35fOO2J_3JMx8WhIGb-uBnr6Mrtjg&s=10",
-      "cat-016/lg": "https://www.lg.com/levant_en/images/plp-b2c/levanten-monitors-hero-2-m.jpg",
-      "cat-016/samsung": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTuWt_L32phSF0-L_xz1zrEI18QqiGg834-W4JRIpJVMAMobuCyBIU8s34&s=10",
+      "cat-016/lg": "https://images.squarespace-cdn.com/content/v1/68a32ee91f3ed229e9afe725/1755524900967-BV1MPYT6PN23MG75VYUJ/new+LG.jpg",
+      "cat-016/samsung": "https://cdn11.bigcommerce.com/s-042b2/images/stencil/1280x1280/products/1103720/758174/SAMSUNG_QMC_PRO_DISPLAY_55_-4__24796.1750306415.png?c=2?imbypass=on",
       "cat-017/imin": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQeUB1aUgOG3wW6JWJkl10D-ZUrtOGEVdNp2IeZjQvRQ_d34alW6DuVuiul&s=10",
-      "cat-018/lenovo": "https://ap-img.static.pub/b/GTAP/Segment/GTAP-LOQ-herobanner-mobile-390x548-0714.jpg",
-      "cat-018/hyundai": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR3mip_LoAEMxeq-fQ-RDIZ1lJLbEbUYnmeCGj1r6_h2t6yrfvNkOVJKqg&s=10"
+      "cat-018/lenovo": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTzDOVKzwYhOkCGBD9R_mvXOwPapiTgQf4kPVOMOqybKg&s=10",
+      "cat-018/hyundai": "https://hyundaitechnology.com/web/image/132689-bc44d62f/Hyundai.jpg"
     },
     banners: {},
     // Product photos, keyed "brand-slug/Product label" (label exactly as printed on the tile).
@@ -1855,19 +1870,19 @@ h1,h2,h3{letter-spacing:-.02em}
   };
   if (IMAGES.printBg) document.querySelector(".print-bg").style.setProperty("--print-photo", "url('" + IMAGES.printBg + "')");
 
-  // Print helpers: remember how many brands a category has, and repeat the category title
-  // at the top of every extra printed page (hidden on screen, 4 brands per page).
+  // Print helpers: remember how many brands a category has, and repeat the full category header
+  // (same look and background image as the first page) at the top of every extra printed page.
   categories.forEach(function (c) {
     var grid = c.querySelector(".brand-grid");
-    if (!grid) return;
+    var head = c.querySelector(".cat-head");
+    if (!grid || !head) return;
     var cards = Array.prototype.filter.call(grid.children, function (el) { return el.classList.contains("brand-card"); });
     c.dataset.count = cards.length;
-    var h2 = c.querySelector("h2");
     for (var i = 4; i < cards.length; i += 4) {
-      var ch = document.createElement("div");
-      ch.className = "cont-head"; ch.setAttribute("aria-hidden", "true");
-      ch.innerHTML = '<span class="ch-title"></span><span class="ch-sub">continued</span>';
-      ch.firstChild.textContent = h2 ? h2.textContent : "";
+      var ch = head.cloneNode(true);
+      ch.classList.add("cat-head-cont");
+      ch.setAttribute("aria-hidden", "true");
+      var t = ch.querySelector("h2"); if (t) t.removeAttribute("id");
       grid.insertBefore(ch, cards[i]);
     }
   });
@@ -1910,11 +1925,13 @@ h1,h2,h3{letter-spacing:-.02em}
     else if (IMAGES.brands[slug]) show(IMAGES.brands[slug], "badge");
   });
   document.querySelectorAll(".category").forEach(function (cat) {
-    var src = IMAGES.categories[cat.id], img = cat.querySelector(".cat-img");
-    if (!src || !img) return;
-    img.onload = function () { img.hidden = false; cat.classList.add("has-img"); };
-    img.referrerPolicy = "no-referrer";
-    img.src = src;
+    var src = IMAGES.categories[cat.id];
+    if (!src) return;
+    cat.querySelectorAll(".cat-img").forEach(function (img) {
+      img.onload = function () { img.hidden = false; cat.classList.add("has-img"); };
+      img.referrerPolicy = "no-referrer";
+      img.src = src;
+    });
   });
   (function(){var m=document.querySelector(".about-moon");if(!m)return;m.onload=function(){m.classList.add("loaded")};m.onerror=function(){m.classList.add("errored")};})();
   document.querySelectorAll(".dist-logo .dl-logo").forEach(function (img) {
