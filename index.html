@@ -629,16 +629,101 @@ h1,h2,h3{letter-spacing:-.02em}
 .site-footer .closing-eyebrow{display:block;font:700 .7rem var(--mono);letter-spacing:.24em;text-transform:uppercase;color:#ff4560;margin-bottom:.8rem}
 .site-footer .closing h2{color:#fff;font-size:clamp(1.6rem,3.4vw,2.4rem);font-weight:900;letter-spacing:-.02em;line-height:1.1}
 .site-footer .closing p{margin-top:1rem;color:#c7c9ce;line-height:1.65}
+/* ===== Dark print design: Categories, About and closing pages ===== */
+.pg-head,.pg-foot,.pg-photo,.last-bottom{display:none}
 @media print{
-  .site-footer{break-before:page;page-break-before:always;height:295mm;box-sizing:border-box;padding:22mm 0 14mm !important;margin:0 !important;
-    -webkit-print-color-adjust:exact;print-color-adjust:exact;overflow:hidden}
-  .site-footer .wrap{height:100%;display:flex;flex-direction:column}
-  .site-footer .brandmark{font-size:20pt}
-  .site-footer .closing{margin:auto 0;max-width:none}
-  .site-footer .closing h2{font-size:30pt}
-  .site-footer .closing p{font-size:12pt;max-width:140mm}
-  .site-footer .bottom{margin-top:0 !important}
+  :root{--pg-red:#e5233f}
+  #toc,#about,.site-footer{position:relative !important;height:295mm !important;min-height:0 !important;box-sizing:border-box;overflow:hidden !important;
+    background:#090a0e !important;color:#fff;margin:0 !important;padding:0 !important;break-before:page;page-break-before:always;break-inside:avoid;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #toc *,#about *,.site-footer *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  /* red geometric corners (drawn in CSS so the page still looks right if the background image is missing) */
+  #toc::before,#about::before,.site-footer::before,#toc::after,#about::after,.site-footer::after{content:"" !important;display:block !important;position:absolute !important;
+    z-index:2;pointer-events:none;border-radius:0}
+  #toc::before,.site-footer::before{top:0;right:0;left:auto;bottom:auto;width:62mm;height:60mm;background:linear-gradient(225deg,rgba(229,35,63,.95),rgba(229,35,63,0) 72%) !important;clip-path:polygon(34% 0,100% 0,100% 100%)}
+  #toc::after,.site-footer::after,#about::after{left:0;bottom:0;right:auto;top:auto;width:46mm;height:40mm;background:linear-gradient(45deg,rgba(229,35,63,.95),rgba(229,35,63,0) 75%) !important;clip-path:polygon(0 22%,62% 100%,0 100%)}
+  #about::before{left:0;top:58mm;right:auto;bottom:auto;width:74mm;height:46mm;background:linear-gradient(90deg,rgba(229,35,63,.95),rgba(229,35,63,.15)) !important;clip-path:polygon(0 100%,58% 0,100% 0,42% 100%)}
+  #about::after{z-index:2}
+  /* header + footer strips */
+  .pg-head{display:flex !important;justify-content:space-between;align-items:flex-start;position:absolute;left:14mm;right:14mm;top:12mm;z-index:5}
+  .pg-head .ax,.last-bottom .ax{color:var(--pg-red);font:900 17pt var(--font);letter-spacing:-.01em}
+  .pg-head .in,.last-bottom .in{color:#fff;font:700 9pt var(--mono);letter-spacing:.28em;text-transform:uppercase;margin-left:2mm}
+  .pg-head p,.last-bottom p{margin:3mm 0 0;font-size:8.5pt;color:#d5d7dc}
+  .pg-head .ph-tag{display:flex;align-items:center;gap:3mm;margin-top:3mm;font:700 7pt var(--mono);letter-spacing:.26em;text-transform:uppercase;color:#fff}
+  .pg-head .ph-tag i{display:block;width:15mm;height:.4mm;background:var(--pg-red)}
+  .pg-foot{display:flex !important;align-items:center;gap:4mm;position:absolute;left:14mm;right:14mm;bottom:9mm;z-index:5;font:600 7pt var(--font);color:#d5d7dc}
+  .pg-foot .pf-line{display:block;flex:none;margin-left:auto;width:62mm;height:.4mm;background:var(--pg-red)}
+  .pg-foot .pf-num{font:700 8.5pt var(--mono);letter-spacing:.1em;color:#fff}
+  /* photos */
+  .pg-photo{display:block !important;position:absolute;overflow:hidden;z-index:1}
+  .pg-photo img{display:block;width:100%;height:100%;object-fit:cover}
+  .pg-photo.redbg{inset:0;z-index:0}
+  .pg-photo.redbg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,10,14,.5),rgba(9,10,14,.3) 50%,rgba(9,10,14,.55))}
+  .pg-photo.building{left:0;right:0;top:34mm;height:78mm;clip-path:polygon(0 38%,24% 0,100% 0,100% 80%,0 100%)}
+  .pg-photo.laptops{left:0;right:0;bottom:0;height:72mm}
+  .pg-photo.laptops::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#090a0e 0%,rgba(9,10,14,.6) 42%,rgba(9,10,14,.15) 100%)}
+  .pg-photo.endbld{right:0;top:0;bottom:0;width:64%}
+  .pg-photo.endbld::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#090a0e 0%,rgba(9,10,14,.4) 45%,rgba(9,10,14,.05) 100%)}
+
+  /* ---------- Categories ---------- */
+  #toc .wrap{position:relative;z-index:3;max-width:none !important;width:auto !important;margin:0 !important;padding:50mm 14mm 0 !important}
+  .toc-eyebrow{display:none !important}
+  .toc-head{text-align:left !important;margin:0 0 7mm !important}
+  .toc-head h2{font-size:40pt !important;color:#fff !important;line-height:1}
+  .toc-head .toc-sub{margin:3mm 0 0 !important;max-width:none !important;color:#e1e3e7 !important;font-size:11pt !important}
+  .toc-grid{gap:3mm 5mm !important;margin:0 !important}
+  .toc-item{height:18mm !important;padding:0 36% 0 3mm !important;gap:3mm !important;background:rgba(255,255,255,.06) !important;border:.3mm solid rgba(255,255,255,.15) !important;border-radius:4mm !important;overflow:hidden;color:#fff !important}
+  .toc-title{color:#fff !important;font-size:8pt !important;position:relative;z-index:2}
+  .toc-badge{width:11.5mm !important;height:11.5mm !important;border-radius:3mm !important;clip-path:none !important;background:var(--pg-red) !important;color:#fff;position:relative;z-index:2}
+  .toc-badge svg{width:6mm !important;height:6mm !important}
+  .toc-arrow{border:.3mm solid rgba(255,255,255,.6) !important;color:#fff !important;position:relative;z-index:2}
+  .toc-photo{width:36% !important;background:#14161c !important}
+  .toc-photo::before{background:linear-gradient(90deg,#15161b 0%,rgba(21,22,27,.7) 26%,rgba(21,22,27,0) 72%) !important}
+
+  /* ---------- About ---------- */
+  .about-visual{display:none !important}
+  #about .wrap{position:relative;z-index:3;display:block !important;height:auto !important;max-width:none !important;width:auto !important;margin:0 !important;padding:0 14mm !important}
+  .about-head{display:block !important;flex:none !important;margin:0 !important;padding-top:116mm !important}
+  .about-head>div:first-child{display:block}
+  .about-eyebrow{color:var(--pg-red) !important;font-size:8pt !important;letter-spacing:.26em !important;margin-bottom:2.5mm !important}
+  .about-eyebrow::before{display:none !important}
+  .about-head h2{font-size:30pt !important;color:#fff !important;line-height:1.05}
+  .about-head h2 .red{color:var(--pg-red) !important}
+  .about-head .lede{color:#e4e6ea !important;font-size:10.5pt !important;line-height:1.6 !important;max-width:none !important;margin-top:4mm !important}
+  .about-strip{display:grid !important;grid-template-columns:repeat(3,1fr) !important;gap:3mm !important;margin:7mm 0 0 !important;background:none !important;border:0 !important;box-shadow:none !important;border-radius:0 !important;overflow:visible !important}
+  .about-strip::before,.about-strip::after{display:none !important}
+  .about-pillar,.about-card{background:rgba(16,17,22,.82) !important;border:.3mm solid rgba(255,255,255,.15) !important;border-radius:3.5mm !important;box-shadow:none !important;color:#fff}
+  .about-pillar{padding:4mm !important;gap:3mm !important}
+  .about-pillar .ap-ic{background:transparent !important;border:0 !important;box-shadow:none !important;color:var(--pg-red) !important;width:10mm !important;height:10mm !important}
+  .about-pillar .ap-bar{display:none}
+  .about-pillar .ap-txt h4{color:#fff !important;font-size:9pt !important}
+  .about-pillar .ap-txt p{color:#b9bdc5 !important;font-size:7.4pt !important}
+  .about-grid-cards{display:grid !important;grid-template-columns:repeat(3,1fr) !important;gap:3mm !important;margin:3mm 0 0 !important}
+  .about-card{padding:4mm !important}
+  .about-card .ac-badge{background:transparent !important;color:var(--pg-red) !important;width:10mm !important;height:10mm !important}
+  .about-card h3{color:#fff !important;font-size:9.5pt !important}
+  .about-card .ac-rule{background:var(--pg-red) !important;margin:1.5mm 0 2.5mm !important}
+  .about-card p{color:#c9ccd2 !important;font-size:7.6pt !important;line-height:1.5 !important}
+
+  /* ---------- Closing page ---------- */
+  .site-footer .wrap{position:static !important;display:block !important;height:auto !important;max-width:none !important;width:auto !important;margin:0 !important;padding:0 !important}
+  .site-footer .wrap>.brandmark,.site-footer .wrap>p,.site-footer .bottom{display:none !important}
+  .site-footer .closing{position:absolute;z-index:3;left:14mm;top:88mm;width:118mm;margin:0 !important;max-width:none !important}
+  .site-footer .closing-eyebrow{color:var(--pg-red) !important;font-size:9pt !important;letter-spacing:.3em !important;margin-bottom:6mm !important}
+  .site-footer .closing h2{color:#fff !important;font-size:44pt !important;line-height:1.05 !important;letter-spacing:-.02em}
+  .site-footer .closing h2 .red{color:var(--pg-red)}
+  .site-footer .closing p{color:#e4e6ea !important;font-size:11pt !important;line-height:1.6 !important;max-width:none !important;margin-top:10mm !important}
+  .last-bottom{display:flex !important;position:absolute;z-index:4;left:14mm;right:14mm;bottom:12mm;align-items:center;justify-content:space-between;gap:8mm;padding-top:6mm;border-top:.4mm solid var(--pg-red)}
+  .last-bottom .ax{font-size:11pt}.last-bottom .in{font-size:7pt}
+  .last-bottom p{margin:2mm 0 0;font-size:7.5pt;color:#c9ccd2}
+  .last-bottom .lb-brand{padding-right:8mm;border-right:.3mm solid rgba(255,255,255,.3)}
+  .last-bottom .lb-copy{flex:1;font-size:7.5pt;color:#d5d7dc;line-height:1.5}
+  .site-footer .last-bottom a{display:inline !important;color:#fff !important;font:700 8pt var(--font);text-decoration:none}
 }
+/* Screen only: hide the About picture panel; print/PDF is unaffected */
+@media screen{.about-visual{display:none}.about-head{grid-template-columns:1fr}}
+/* Screen only: centred About heading, full-width justified text */
+@media screen{.about-head>div:first-child{text-align:center}.about-head .about-eyebrow{justify-content:center}.about-head .lede{max-width:none;text-align:justify;text-align-last:center}}
 </style>
 </head>
 <body>
@@ -694,7 +779,7 @@ h1,h2,h3{letter-spacing:-.02em}
 </div>
 </section>
 <section aria-labelledby="toc-title" class="section" id="toc">
-<div class="wrap">
+<div class="pg-photo redbg" aria-hidden="true"><img src="https://images.openai.com/static-rsc-4/nny7SmnzZMXkKaZHUpoYWOtoFAZWvWOhxhMI5_D33Stq1cv1sQ-RDgHdnDpPBjfA9kSaMmdWEXXzqaSsBWrBZpyT5N8ZaCr4C5zPQOdWUe8KOG-ydAiANkaGxYdV6bXmVPlFlfSP5StvS-lz1cCvyb3uWa_RS82fc6oTQdPM1BM?purpose=inline" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.style.display='none'"/></div><div class="pg-head" aria-hidden="true"><div class="ph-brand"><span class="ax">APEX</span><span class="in">Innovations</span><p>Powerhouse of Transformative Solutions.</p></div><div class="ph-tag"><i></i><span>Our Catalogue</span><i></i></div></div><div class="pg-foot" aria-hidden="true"><i class="pf-line"></i><span class="pf-num">02</span></div><div class="wrap">
 <div class="toc-head">
 <div class="toc-eyebrow">Our Catalogue</div>
 <h2 id="toc-title">Categories</h2>
@@ -722,11 +807,11 @@ h1,h2,h3{letter-spacing:-.02em}
 </div>
 </section>
 <section aria-labelledby="about-title" class="section" id="about">
-<div class="wrap">
+<div class="pg-photo redbg" aria-hidden="true"><img src="https://images.openai.com/static-rsc-4/nny7SmnzZMXkKaZHUpoYWOtoFAZWvWOhxhMI5_D33Stq1cv1sQ-RDgHdnDpPBjfA9kSaMmdWEXXzqaSsBWrBZpyT5N8ZaCr4C5zPQOdWUe8KOG-ydAiANkaGxYdV6bXmVPlFlfSP5StvS-lz1cCvyb3uWa_RS82fc6oTQdPM1BM?purpose=inline" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.style.display='none'"/></div><div class="pg-photo building" aria-hidden="true"><img src="https://static.vecteezy.com/system/resources/previews/068/768/365/non_2x/a-building-with-a-blue-sky-and-clouds-reflected-in-the-glass-free-photo.jpg" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.style.display='none'"/></div><div class="pg-photo laptops" aria-hidden="true"><img src="https://images.openai.com/static-rsc-4/4_KRMu_9jXAhIbv9CO_RrPIRFN0a2Wt28nQnezTZRLLceL45oKfCKfDlc0p1RaPk5YuRFr_EAniDYGntn2sIlD8sZejditSXRu7-f5KEfmvD3N18Jo8Q_-S4eeCmFD6fOPpMjCnwq_vhwupJFh-25XQ_SuAX_-38e8bkGpsUdhePQ5GIPmiCSY2uI9sDZaWJ?purpose=fullsize" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.style.display='none'"/></div><div class="pg-head" aria-hidden="true"><div class="ph-brand"><span class="ax">APEX</span><span class="in">Innovations</span><p>Powerhouse of Transformative Solutions.</p></div><div class="ph-tag"><i></i><span>Our Catalogue</span><i></i></div></div><div class="pg-foot" aria-hidden="true"><span class="pf-copy">&copy; 2026 Apex Innovations. All rights reserved.</span><i class="pf-line"></i><span class="pf-num">03</span></div><div class="wrap">
 <div class="about-head">
 <div>
 <div class="about-eyebrow">About Apex Innovations</div>
-<h2 id="about-title">About <span class="red">Apex Innovations</span></h2>
+<h2 id="about-title">About <span class="red">Apex</span> Innovations</h2>
 <p class="lede">Our team is composed of technical experts with extensive hands-on experience in business operations and in providing solutions across industries, delivering the latest information, equipment, and data communication to meet the evolving needs of businesses in the country.</p>
 </div>
 <div class="about-visual" aria-hidden="true">
@@ -1387,15 +1472,15 @@ h1,h2,h3{letter-spacing:-.02em}
 </main>
 </td></tr></tbody><tfoot><tr><td><div class="sp"></div></td></tr></tfoot></table>
 <footer class="site-footer">
-<div class="wrap">
+<div class="pg-photo redbg" aria-hidden="true"><img src="https://images.openai.com/static-rsc-4/nny7SmnzZMXkKaZHUpoYWOtoFAZWvWOhxhMI5_D33Stq1cv1sQ-RDgHdnDpPBjfA9kSaMmdWEXXzqaSsBWrBZpyT5N8ZaCr4C5zPQOdWUe8KOG-ydAiANkaGxYdV6bXmVPlFlfSP5StvS-lz1cCvyb3uWa_RS82fc6oTQdPM1BM?purpose=inline" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.style.display='none'"/></div><div class="pg-photo endbld" aria-hidden="true"><img src="https://images.openai.com/static-rsc-4/PlNvyua0tvqWKz0JSle6xnUlQsBo6Q9T5QeilALxzU9FJEJEzCKCM8N9CQGHN2BAjdfeuFmyPI15UB_l_04oTgM8DgdsVcV54gdFxwJDmVvKKTTYkGY4sHIS6GlTgpIbXjKCIvfFsji4141lZ5qMKEdAIxTY46XBnYrvnaxnbELDQDbr32GpEECHiBAqEw75?purpose=fullsize" alt="" referrerpolicy="no-referrer" onerror="this.parentNode.style.display='none'"/></div><div class="pg-head" aria-hidden="true"><div class="ph-brand"><span class="ax">APEX</span><span class="in">Innovations</span><p>Powerhouse of Transformative Solutions.</p></div><div class="ph-tag"><i></i><span>Our Catalogue</span><i></i></div></div><div class="wrap">
 <div class="brandmark"><span class="ax">APEX</span><span class="in">Innovations</span></div>
 <p>Powerhouse of Transformative Solutions.</p>
 <div class="closing">
 <span class="closing-eyebrow">Thank you</span>
-<h2>Let&rsquo;s build what&rsquo;s next, together.</h2>
+<h2>Let&rsquo;s build what&rsquo;s next, <span class="red">together.</span></h2>
 <p>Thank you for exploring the Apex Innovations catalogue. Whether you are refreshing a data center, equipping a boardroom or responding to a public bid, our team is ready to help you move from requirement to shortlist with the right brands and solutions.</p>
 </div>
-<div class="bottom"><span>&copy; 2026 Apex Innovations. All rights reserved.</span><a href="#cover">Back to top</a></div>
+<div class="last-bottom" aria-hidden="false"><div class="lb-brand"><span class="ax">APEX</span><span class="in">Innovations</span><p>Powerhouse of Transformative Solutions.</p></div><div class="lb-copy">&copy; 2026 Apex Innovations.<br>All rights reserved.</div><a href="#cover">Back to top &uarr;</a></div><div class="bottom"><span>&copy; 2026 Apex Innovations. All rights reserved.</span><a href="#cover">Back to top</a></div>
 </div>
 </footer>
 <script>
@@ -1838,7 +1923,7 @@ h1,h2,h3{letter-spacing:-.02em}
       "cat-014/carbonite": "http://t3.gstatic.com/images?q=tbn:ANd9GcR1u0W4rIOGl3PUCvWx0TrSDC5sD0wPRZ73zOz9bfyDuJtLs5_wUJk71QIU_eyR7A",
       "cat-015/brightlux-led": "https://m.media-amazon.com/images/S/al-na-9d5791cf-3faf/f5fe226d-62ab-46cd-9603-27f1c148dba0._CR0%2C0%2C3000%2C1500_.jpg",
       "cat-015/brightlux-solar": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5hqZ6Dl_CaS9puxilp-lCpiUOaJAhWYYHtC3GPosGLj53LjEAzCXKRV4O&s=10",
-      "cat-016/hikvision": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ735XJ3kDHRMoMRl0eLXtUuyPI-T35fOO2J_3JMx8WhIGb-uBnr6Mrtjg&s=10",
+      "cat-016/hikvision": "https://tse2.mm.bing.net/th/id/OIP.1R5ubq0AfTsAd_3v3QFpcQHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
       "cat-016/lg": "https://images.squarespace-cdn.com/content/v1/68a32ee91f3ed229e9afe725/1755524900967-BV1MPYT6PN23MG75VYUJ/new+LG.jpg",
       "cat-016/samsung": "https://cdn11.bigcommerce.com/s-042b2/images/stencil/1280x1280/products/1103720/758174/SAMSUNG_QMC_PRO_DISPLAY_55_-4__24796.1750306415.png?c=2?imbypass=on",
       "cat-017/imin": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQeUB1aUgOG3wW6JWJkl10D-ZUrtOGEVdNp2IeZjQvRQ_d34alW6DuVuiul&s=10",
